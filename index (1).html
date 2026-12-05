@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>A Little Birthday Universe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F8C9D8;--peach:#FFD9C7;--yel:#FFF0AE;--lav:#DDD2F5;--blue:#CFE8F7;--cream:#FFF9F0;--br:#59464A;--a:#F8C9D8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+body{margin:0;background:var(--cream) radial-gradient(#f0dfd3 1px,transparent 1px) 0 0/22px 22px;color:var(--br);font:16px/1.6 'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif;margin:0}h2{font-size:clamp(1.6rem,6vw,2.4rem);text-align:center;margin-bottom:6px}
+.hw{font-family:Caveat,cursive;font-size:1.4rem}.sub{text-align:center;opacity:.8;margin:0 0 24px}
+section{padding:64px 16px;max-width:980px;margin:auto;position:relative}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--br);background:var(--a);color:var(--br);padding:10px 20px;border-radius:99px;cursor:pointer;box-shadow:3px 3px 0 var(--br);transition:.15s}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--br)}button.s{padding:6px 12px;font-size:.85rem;box-shadow:none}
+.c{text-align:center}.card{background:#fff;border-radius:20px;box-shadow:0 6px 20px #59464a22;padding:18px;border:1px solid #59464a14}
+.pol{background:#fff;padding:10px 10px 28px;box-shadow:0 6px 18px #59464a30;border-radius:6px;position:relative;break-inside:avoid;margin-bottom:18px;cursor:pointer}
+.pol img,.ph{width:100%;display:block;border-radius:3px;background:var(--lav);min-height:120px;object-fit:cover}.ph{display:grid;place-items:center;font-size:2.5rem;aspect-ratio:1}
+.pol .cp{font-family:Caveat;font-size:1.25rem;margin-top:8px;line-height:1.2}.pol small{opacity:.6}
+.pol:nth-child(3n){transform:rotate(-2deg)}.pol:nth-child(3n+1){transform:rotate(1.5deg)}.pol:nth-child(3n+2){transform:rotate(-.6deg);border-radius:18px}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;background:#ffd9c7aa;transform:translateX(-50%) rotate(-3deg);border:1px dashed #0002}
+.st{position:absolute;right:-8px;bottom:-10px;font-size:1.7rem}
+#nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff9f0ee;backdrop-filter:blur(8px);scrollbar-width:none;justify-content:safe center}
+#nav a{white-space:nowrap;text-decoration:none;color:var(--br);font-weight:500;padding:5px 12px;border-radius:99px;background:var(--lav);font-size:.9rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff9f0;z-index:60}
+#wel{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,var(--pink),var(--lav) 55%,var(--blue));display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden;transition:opacity .9s,transform .9s}
+#wel.out{opacity:0;transform:scale(1.15);pointer-events:none}
+#wel h1{font-size:clamp(2rem,9vw,3.6rem)}#wel .pol{width:min(220px,55vw);margin:16px auto;cursor:default;transform:rotate(-3deg)}
+.fl{position:fixed;pointer-events:none;z-index:200;animation:up 5s linear forwards}@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.fall{position:fixed;top:-20px;z-index:300;pointer-events:none;animation:fa 2.8s ease-in forwards}@keyframes fa{to{transform:translateY(110vh) rotate(540deg)}}
+.fi{animation:fin 1.2s both}@keyframes fin{from{opacity:0;transform:translateY(18px)}}
+.tw{animation:tw 2s infinite}@keyframes tw{50%{opacity:.3;transform:scale(.7)}}
+#cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#cd div{background:var(--yel);border-radius:18px;padding:12px 8px;min-width:72px;text-align:center;box-shadow:3px 3px 0 var(--br);border:2px solid var(--br)}#cd b{font:600 2rem 'Playfair Display';display:block}
+.masonry{columns:2 150px;column-gap:18px}@media(min-width:700px){.masonry{columns:3}}
+.tl{position:relative;padding-left:34px;border-left:3px dashed var(--br);margin-left:10px}.tl>div{position:relative;margin-bottom:28px}.tl>div::before{content:"♡";position:absolute;left:-46px;top:0;background:var(--pink);border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:.8rem}
+.tl .yr{font-family:Caveat;font-size:1.4rem;color:#b5657d}.tl img{max-width:220px;border:8px solid #fff;box-shadow:0 4px 12px #0002;transform:rotate(-2deg);margin-top:8px}
+.env{width:min(320px,86vw);height:200px;margin:20px auto;background:var(--peach);border-radius:10px;position:relative;box-shadow:4px 4px 0 var(--br);border:2px solid var(--br);display:grid;place-items:center;font-family:Caveat;font-size:1.5rem}
+.env::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;border-radius:10px 10px 0 0}.env.o::before{transform:rotateX(180deg);z-index:0}
+.paper{background:#fffdf5 repeating-linear-gradient(transparent 0 31px,#c9dcef 31px 32px);border-radius:6px;box-shadow:0 8px 24px #0003;padding:24px;font:1.35rem/32px Caveat;white-space:pre-wrap;max-width:520px;margin:10px auto;animation:fin .9s both;position:relative}
+.ow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.ow .env{height:110px;width:100%;font-size:1.15rem;margin:0;padding:10px;text-align:center;cursor:pointer;font-family:Caveat}.ow .env::before{height:60px}
+.rs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.rs div{padding:14px 18px;border-radius:16px;box-shadow:2px 3px 0 var(--br);border:2px solid var(--br);max-width:260px;font-weight:500}
+.opt{display:block;width:100%;margin:8px 0;text-align:left}.bar{height:12px;border-radius:9px;background:var(--lav);overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--pink);transition:.4s}
+.modal{position:fixed;inset:0;background:#59464acc;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto}.modal>div{max-width:560px;width:100%}
+#cake{position:relative;height:290px;width:240px;margin:20px auto 0}#cake .t{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 8px 8px;border:2px solid var(--br)}
+.cd{position:absolute;width:10px;height:36px;background:var(--blue);border:1.5px solid var(--br);border-radius:3px;cursor:pointer}.cd.on::before{content:"";position:absolute;top:-17px;left:0;width:7px;height:14px;background:#ffb347;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;animation:tw .5s infinite}
+.sk{background:linear-gradient(#1f1b3a,#3b2f5c);border-radius:24px;padding-top:8px}
+.cas{background:var(--yel);border:2px solid var(--br);border-radius:18px;padding:18px;max-width:380px;margin:auto;box-shadow:5px 5px 0 var(--br)}.cas .cv{width:130px;height:130px;margin:auto;border-radius:50%;background:var(--lav) center/cover;border:6px solid var(--br)}.spin{animation:sp 4s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+input,textarea,select{font:inherit;width:100%;padding:8px 10px;border:2px solid #59464a55;border-radius:12px;background:#fff;color:var(--br)}input[type=range]{padding:0}
+#ed{position:fixed;inset:0;z-index:400;background:var(--cream);overflow:auto;padding:70px 14px 40px}#ed .top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;background:#fff;padding:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;box-shadow:0 2px 8px #0002}
+#ed fieldset{border:2px dashed var(--br);border-radius:16px;margin:14px auto;max-width:720px;background:#fff}#ed legend{font:600 1.2rem 'Playfair Display';padding:0 8px}#ed label{display:block;font-size:.85rem;margin:8px 0 2px;font-weight:700}
+.it{background:var(--cream);border-radius:12px;padding:8px 10px;margin:10px 0}.it img.th{height:54px;border-radius:6px;margin-top:4px}
+#fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;gap:8px}#fab button{width:46px;height:46px;padding:0;border-radius:50%}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--br);color:#fff;padding:8px 16px;border-radius:99px;z-index:999;display:none}
+#ld{position:fixed;inset:0;background:var(--cream);z-index:999;display:grid;place-items:center;font:2rem 'Playfair Display'}
+</style></head><body>
+<div id="ld"><span class="tw">✿ loading… ✿</span></div><div id="toast"></div><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* === ISI DUA BARIS INI DARI DASHBOARD SUPABASE === */
+const SB_URL='https://dntcsqmjfthjkadbidob.supabase.co',SB_KEY='sb_publishable__zdXQDDg8pGY0ULgW2tgRg_qGNJLDBh';
+const sb=supabase.createClient(SB_URL,SB_KEY);const up=async r=>{const{error}=await sb.from('site').upsert(r);if(error)throw error};
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),cl=o=>JSON.parse(JSON.stringify(o));
+const DEF={name:'Nama Lengkap Sahabat',nick:'Sayang',born:'2000-06-15',age:25,avatar:'',hero:'',from:'Sahabatmu',theme:'#F8C9D8',
+intro:'Hai! Aku bikin tempat kecil ini khusus buat kamu. Buka pelan-pelan ya ♡',
+letter:'Hai kamu,\n\nSelamat ulang tahun! Terima kasih sudah jadi tempat pulang, tempat ketawa, dan tempat cerita paling aman buat aku.\n\nSemoga tahun ini baik banget sama kamu.\n\nPeluk jauh,',sign:'Sahabatmu ♡',
+mem:[{img:'',cap:'The day we couldn\'t stop laughing.',date:'',cat:'Funny'},{img:'',cap:'Just us being us.',date:'',cat:'Daily'}],
+tl:['Little You','Childhood Memories','Teenage Era','Growing Up','The Person You Are Today'].map(s=>({stage:s,year:'',img:'',txt:'Ceritakan bagian hidupnya di sini.'})),
+ow:[['Sad','Kamu nggak sendirian. Tarik napas, minum air, dan ingat: aku selalu ada.'],['Miss Me','Aku juga kangen. Telepon aku kapan pun ya!'],['Need Motivation','Kamu lebih kuat dari yang kamu kira. Satu langkah kecil sudah cukup.'],['Happy','Yeay! Rayain bareng, kabarin aku ya!'],['Feel Lonely','Aku mungkin jauh, tapi hatiku dekat sama kamu.'],['Need a Reminder of How Special You Are','Kamu berharga, apa adanya. Titik.']].map(a=>({t:'Open When You\'re '+a[0],m:a[1]})),
+rs:['Your beautiful smile','Your kindness','Your random jokes','Your lovely personality','Your existence','The way you make ordinary days special'].map(t=>({t})),
+qz:[{q:'Where did we first meet?',o1:'Sekolah',o2:'Kampus',o3:'Online',o4:'Tetangga',a:1},{q:'What is our favorite thing to do together?',o1:'Makan',o2:'Ngobrol',o3:'Jalan-jalan',o4:'Nonton',a:2}],
+secret:'Ada satu hal yang selalu mau aku bilang: aku bangga banget jadi sahabatmu.',code:'',
+wish:['Semoga selalu sehat.','Semoga semua impian tercapai.','Semoga selalu dikelilingi orang baik.','Semoga semakin bahagia.','Semoga setiap langkah dipermudah.'].map(t=>({t})),
+songs:[],final:'Thank you for being part of my story. I hope life gives you a million reasons to smile. Happy birthday, my favorite human. Stay happy, stay wonderful, and never stop being you. Love you always! ♡'};
+let D=cl(DEF),db=null,assets=null,owner=false,pub=false,view='view',qi=0,sc=0,lit=false,out=0,si=-1,au=new Audio(),lb=0;
+const COL=['#F8C9D8','#FFD9C7','#FFF0AE','#DDD2F5','#CFE8F7'];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',2600)};
+const im=(s,c)=>s?`<img src="${E(s)}" alt="${E(c||'')}" loading="lazy">`:'<div class="ph">📷</div>';
+function fx(n,ch=['🎉','✨','♡','🌸','⭐']){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fall';s.textContent=ch[i%ch.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=14+Math.random()*16+'px';document.body.append(s);setTimeout(()=>s.remove(),4000)}}
+function hearts(n=1){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fl';s.textContent=['♡','✨','🌸','💗'][i%4];s.style.left=Math.random()*100+'vw';s.style.bottom='-30px';s.style.fontSize=16+Math.random()*18+'px';document.body.append(s);setTimeout(()=>s.remove(),5200)}}
+setInterval(()=>{if($('#wel')&&!$('#wel.out'))hearts()},700);
+const bd=()=>{const[y,m,d]=(D.born||'2000-01-01').split('-').map(Number),n=new Date();let t=new Date(n.getFullYear(),m-1,d);const td=n.toDateString()===t.toDateString();if(!td&&t<n)t=new Date(n.getFullYear()+1,m-1,d);return{t,td}};
+function tick(){const e=$('#cd');if(!e)return;const{t,td}=bd();if(td){e.innerHTML='<h2 class="tw" style="width:100%">IT\'S YOUR SPECIAL DAY! 🎂</h2>';return}let s=Math.max(0,Math.floor((t-new Date())/1e3));const v=[['Days',s/86400],['Hours',s%86400/3600],['Minutes',s%3600/60],['Seconds',s%60]];e.innerHTML=v.map(a=>`<div><b>${Math.floor(a[1])}</b>${a[0]}</div>`).join('')}setInterval(tick,1000);
+function R(){
+const n=E(D.nick||D.name),sty=`--a:${E(D.theme)}`;
+const nav=['Home:home','Memories:memories','Timeline:timeline','Letter:letter','Open When:openwhen','Friendship Quiz:quiz','Surprise:surprise'].map(a=>{a=a.split(':');return`<a href="#${a[1]}">${a[0]}</a>`}).join('');
+$('#root').innerHTML=`<div style="${sty}">${view==='preview'?'<div style="position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--br);color:#fff;padding:8px;text-align:center">Mode Preview <button class="s" data-a="edit">Kembali ke Editor</button></div>':''}
+<div id="wel"><div class="fi"><p class="hw">A special little place for someone special…</p><h1>Happy Birthday, ${E(D.nick||D.name)}! 🎀</h1><p>Today, the universe celebrates you.</p><div class="pol">${im(D.hero||D.avatar,D.name)}<div class="tape"></div><span class="st">🌸</span></div><button data-a="open">Open Your Surprise ♡</button><p class="hw">A Little Birthday Universe</p></div></div>
+<div id="nav">${nav}</div>
+<section id="home" class="c"><h1 style="font-size:clamp(2rem,8vw,3.4rem)">A Little Birthday Universe</h1><p class="hw">A little website, a million memories, and endless love.</p>
+${D.avatar?`<img src="${E(D.avatar)}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 4px 14px #0003" alt="">`:''}
+<p style="max-width:520px;margin:14px auto">${E(D.intro)}</p><h2 style="margin-top:24px">Countdown to ${n}'s Day ✦</h2><div id="cd"></div></section>
+<section id="memories"><h2>Our Memories ✿</h2><p class="sub">Little moments, big memories.</p>${D.mem.length?`<div class="masonry">${D.mem.map((m,i)=>`<div class="pol" data-a="lb" data-i="${i}"><div class="tape" style="background:${COL[i%5]}"></div>${im(m.img,m.cap)}<div class="cp">${E(m.cap)}</div><small>${E(m.date)} ${m.cat?'· '+E(m.cat):''}</small>${i%2?'<span class="st">⭐</span>':'<span class="st">🎀</span>'}</div>`).join('')}</div>`:'<p class="c">Belum ada kenangan 📷</p>'}</section>
+<section id="timeline"><h2>Every Chapter of You ♡</h2><p class="sub">&nbsp;</p><div class="tl">${D.tl.map(t=>`<div class="card"><div class="yr">${E(t.year)}</div><h3>${E(t.stage)}</h3><p>${E(t.txt)}</p>${t.img?`<img src="${E(t.img)}" alt="">`:''}</div>`).join('')}</div></section>
+<section id="letter" class="c"><h2>To My Favorite Human...</h2><div class="env" id="env">A little letter, just for you.</div><button data-a="letter">Open Your Letter</button><div id="lt"></div></section>
+<section id="openwhen"><h2>Open When You Need a Little Love.</h2><p class="sub">&nbsp;</p><div class="ow">${D.ow.map((o,i)=>`<div class="env" style="background:${COL[i%5]}" data-a="ow" data-i="${i}">${E(o.t)}</div>`).join('')}</div></section>
+<section id="reasons"><h2>Reasons Why You're So Special.</h2><p class="sub">&nbsp;</p><div class="rs">${D.rs.map((r,i)=>`<div style="background:${COL[i%5]};transform:rotate(${i%2?2:-2}deg)">${E(r.t)}</div>`).join('')}</div></section>
+<section id="quiz"><h2>How Well Do You Know Our Friendship?</h2><p class="sub">&nbsp;</p><div class="card" id="qz"></div></section>
+<section id="cake" class="c" style="max-width:520px"><h2>Virtual Birthday Cake 🎂</h2><div class="sk"><div id="cake"></div></div><p id="wm" class="hw" style="font-size:1.8rem"></p><button data-a="light">Light the Candles</button> <button data-a="wish">Make a Wish</button> <button data-a="mic">🎤 Tiup</button></section>
+<section id="surprise" class="c"><h2>There's Something I Haven't Told You...</h2><div style="font-size:5rem" id="gift">🎁</div>${D.code?'<input id="cod" placeholder="Kode rahasia" style="max-width:220px;margin:8px auto">':''}<button data-a="secret">Unlock Your Secret Message.</button><div id="sm"></div></section>
+<section id="music"><h2>Our Little Playlist ♪</h2><p class="sub">&nbsp;</p><div class="cas" id="pl"></div></section>
+<section id="wishes"><h2>Little Wishes for Your New Chapter.</h2><p class="sub">&nbsp;</p><div class="rs">${D.wish.map((r,i)=>`<div style="background:${COL[(i+2)%5]}">✨ ${E(r.t)}</div>`).join('')}</div></section>
+<section id="final" class="c"><h2>Before You Go...</h2><button data-a="final">One Last Surprise ♡</button><div id="fn"></div></section>
+<p class="c hw" style="padding:30px">With love, ${E(D.from)} ♡</p>
+<div id="fab"><button data-a="mute" title="Musik">♪</button><button data-a="top" title="Ke atas">↑</button>${owner&&view==='view'?'<button data-a="edit" title="Edit">✎</button>':''}</div></div>`;
+tick();plr();qzr();cake()}
+function plr(){const s=D.songs[si>=0?si:0],e=$('#pl');if(!e)return;if(!s){e.innerHTML='<p class="c">Belum ada lagu 🎧</p>';return}
+e.innerHTML=`<div class="cv ${au.paused?'':'spin'}" style="background-image:url('${E(s.cover||'')}')"></div><h3 class="c" style="margin-top:10px">${E(s.t)}</h3><p class="c" style="margin:0">${E(s.ar)}</p><input type="range" id="pr" value="${au.duration?au.currentTime/au.duration*100:0}" max="100"><div class="c"><button class="s" data-a="pv">⏮</button> <button class="s" data-a="pp">${au.paused?'▶':'⏸'}</button> <button class="s" data-a="nx">⏭</button></div><label>Volume</label><input type="range" id="vo" min="0" max="1" step=".05" value="${au.volume}">`}
+function play(i){if(!D.songs.length)return toast('Belum ada lagu');si=(i+D.songs.length)%D.songs.length;au.src=D.songs[si].src;au.play().catch(()=>{});plr()}
+au.onended=()=>play(si+1);au.ontimeupdate=()=>{const p=$('#pr');if(p&&au.duration)p.value=au.currentTime/au.duration*100};au.onpause=au.onplay=plr;
+function qzr(){const e=$('#qz');if(!e)return;const Q=D.qz;if(!Q.length){e.innerHTML='<p>Belum ada pertanyaan</p>';return}
+if(qi>=Q.length){const p=sc/Q.length;e.innerHTML=`<div class="c"><h3 class="tw">${p>.7?'OMG! You really know our friendship! 🥹':p>.3?'Not bad, kita masih harus nostalgia bareng!':'Hmm… kita perlu ngobrol lagi ya 😆'}</h3><p>Skor: ${sc}/${Q.length}</p><button data-a="qr">Main lagi</button></div>`;if(p>.7)fx(20);return}
+const q=Q[qi];e.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h3>${qi+1}. ${E(q.q)}</h3>${[1,2,3,4].filter(k=>q['o'+k]).map(k=>`<button class="opt" data-a="ans" data-k="${k}">${E(q['o'+k])}</button>`).join('')}`}
+function cake(){const e=$('#cake');if(!e)return;const n=Math.min(+D.age||1,24),w=[230,170,110],h=[70,60,50],cs=['var(--pink)','var(--lav)','var(--peach)'];let x='';
+[0,1,2].forEach(i=>x+=`<div class="t" style="bottom:${[0,70,130][i]}px;width:${w[i]}px;height:${h[i]}px;background:${cs[i]}">${i==0?'🍓 🌸 🍓 🌸 🍓':i==1?'🎀':'✨'}</div>`);
+for(let i=0;i<n;i++)x+=`<div class="cd ${lit?'on':''}" data-a="blow" data-i="${i}" style="left:${50+(i%12)*(140/12)+(i>11?7:0)+10}px;bottom:${180+(i>11?-4:0)+8}px"></div>`;
+e.innerHTML=x+'<div style="position:absolute;top:-10px;left:0;right:0;color:#fff">'+'✦ '.repeat(8)+'</div>'}
+function blown(){if(!lit)return;if(!document.querySelectorAll('.cd.on').length){lit=false;$('#wm').textContent='May all your wishes come true!';fx(40)}}
+async function mic(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),c=new AudioContext(),a=c.createAnalyser(),src=c.createMediaStreamSource(s);src.connect(a);const d=new Uint8Array(a.fftSize);toast('Tiup ke mikrofon!');let t=0;const iv=setInterval(()=>{a.getByteTimeDomainData(d);const l=Math.max(...d)-128;if(l>60){const on=[...document.querySelectorAll('.cd.on')];on.slice(0,3).forEach(x=>x.classList.remove('on'));blown()}if(++t>200||!lit){clearInterval(iv);s.getTracks().forEach(x=>x.stop())}},120)}catch(e){toast('Mikrofon tidak tersedia — klik lilinnya saja ya ♡')}}
+function mod(h){const m=document.createElement('div');m.className='modal';m.innerHTML='<div>'+h+'</div>';m.onclick=e=>{if(e.target===m||e.target.dataset.a==='x')m.remove()};document.body.append(m)}
+function lbx(){const m=D.mem[lb];mod(`<div class="pol" style="transform:none;cursor:default">${im(m.img,m.cap)}<div class="cp">${E(m.cap)}</div><small>${E(m.date)} · ${E(m.cat)}</small></div><div class="c"><button class="s" data-a="lp">‹</button> <button class="s" data-a="x">Tutup</button> <button class="s" data-a="ln">›</button></div>`)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+if(a==='open'){$('#wel').classList.add('out');fx(25);if(D.songs.length&&au.paused)play(0);setTimeout(()=>$('#wel')?.remove(),1000)}
+else if(a==='top')scrollTo({top:0});
+else if(a==='mute'){if(au.src&&au.paused)au.play();else if(au.src)au.muted=!au.muted;else toast('Belum ada musik');b.textContent=au.muted?'🔇':'♪'}
+else if(a==='lb'){lb=i;lbx()}else if(a==='lp'||a==='ln'){lb=(lb+(a==='ln'?1:-1)+D.mem.length)%D.mem.length;$('.modal').remove();lbx()}
+else if(a==='letter'){$('#env').classList.add('o');$('#lt').innerHTML=`<div class="paper">🌸 ${E(D.letter)}\n\n<span style="font-size:1.7rem">${E(D.sign||D.from)}</span> 🎀</div>`;hearts(8)}
+else if(a==='ow'){mod(`<div class="paper"><h3>${E(D.ow[i].t)}</h3>${E(D.ow[i].m)}<div class="c"><button data-a="x">Close</button></div></div>`);hearts(10)}
+else if(a==='ans'){const q=D.qz[qi];if(+b.dataset.k===+q.a){sc++;b.style.background='#c8f0cf'}else b.style.background='#f7c1c1';setTimeout(()=>{qi++;qzr()},650)}
+else if(a==='qr'){qi=0;sc=0;qzr()}
+else if(a==='light'){lit=true;cake()}else if(a==='blow'){b.classList.remove('on');blown()}
+else if(a==='wish'){toast('Pejamkan mata & buat permohonan… ✨');hearts(6)}else if(a==='mic'){if(!lit){lit=true;cake()}mic()}
+else if(a==='secret'){if(D.code&&$('#cod').value.trim().toLowerCase()!==D.code.trim().toLowerCase())return toast('Kodenya belum tepat 🙈');$('#gift').textContent='💌';fx(40);hearts(10);$('#sm').innerHTML=`<div class="paper fi">${E(D.secret)}</div>`}
+else if(a==='final'){fx(60);hearts(14);$('#fn').innerHTML=`<div class="pol fi" style="max-width:300px;margin:20px auto;transform:rotate(2deg);cursor:default">${im(D.hero||D.avatar)}</div><p class="hw fi" style="font-size:1.6rem;max-width:520px;margin:auto">${E(D.final)}</p>`}
+else if(a==='pp'){au.src?(au.paused?au.play():au.pause()):play(0)}else if(a==='nx')play(si+1);else if(a==='pv')play(si-1);
+else if(a==='edit')openEd();else if(a==='logout'){await sb.auth.signOut();location.hash='';location.reload()}
+else if(a==='login')mod('<div class="card"><h3>Login Editor</h3><label>Email</label><input id="em" type="email"><label>Password</label><input id="pw" type="password"><p class="c"><button data-a="dologin">Masuk</button></p></div>');
+else if(a==='dologin'){const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(r.error)toast('Login gagal: '+r.error.message);else{location.hash='';location.reload()}}});
+document.addEventListener('input',e=>{if(e.target.id==='vo')au.volume=e.target.value;if(e.target.id==='pr'&&au.duration)au.currentTime=e.target.value/100*au.duration});
+document.addEventListener('DOMContentLoaded',()=>{});
+/* ---------- EDITOR ---------- */
+const F=[['Profil',null,[['name','Nama lengkap'],['nick','Nama panggilan'],['born','Tanggal lahir','date'],['age','Usia','number'],['avatar','Foto profil','img'],['hero','Foto utama','img'],['from','Nama pengirim'],['intro','Pesan pembuka','ta'],['sign','Tanda tangan surat'],['theme','Warna tema','color'],['letter','Isi surat','ta'],['secret','Pesan rahasia','ta'],['code','Kode rahasia (opsional)'],['final','Pesan penutup','ta']]],
+['Kenangan','mem',[['img','Foto','img'],['cap','Caption'],['date','Tanggal','date'],['cat','Kategori']]],
+['Timeline','tl',[['stage','Tahap'],['year','Tahun'],['img','Foto','img'],['txt','Cerita','ta']]],
+['Open When','ow',[['t','Judul'],['m','Pesan','ta']]],
+['Alasan kamu spesial','rs',[['t','Alasan']]],
+['Friendship Quiz','qz',[['q','Pertanyaan'],['o1','Pilihan 1'],['o2','Pilihan 2'],['o3','Pilihan 3'],['o4','Pilihan 4'],['a','Nomor jawaban benar (1-4)','number']]],
+['Doa & harapan','wish',[['t','Harapan']]],
+['Playlist','songs',[['t','Judul lagu'],['ar','Penyanyi'],['cover','Cover','img'],['src','File MP3','aud']]]];
+function fld(p,f,v){const[k,l,t]=f,id=p+k;let x;
+if(t==='ta')x=`<textarea rows="4" data-p="${id}">${E(v)}</textarea>`;
+else if(t==='img'||t==='aud')x=`<input type="file" accept="${t==='img'?'image/jpeg,image/png,image/webp':'audio/mpeg,audio/mp3'}" data-up="${id}" data-t="${t}">${v?(t==='img'?`<img class="th" src="${E(v)}" alt="">`:'<small>✓ terunggah</small>'):''}`;
+else x=`<input type="${t==='color'?'color':t||'text'}" value="${E(v)}" data-p="${id}">`;return`<label>${l}</label>${x}`}
+function ed(){const g=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+$('#ed').innerHTML=`<div class="top"><b class="hw">Customize Your Birthday Website</b><button class="s" data-e="prev">Preview Birthday Website</button><button class="s" data-e="pub">Publish Changes</button><button class="s" data-e="unp">Unpublish</button><button class="s" data-e="rst">Reset</button><button class="s" data-e="cls">Tutup</button><button class="s" data-a="logout">Logout</button></div><p class="c">Status: <b>${pub?'Published ✓':'Draft (belum publish)'}</b> · perubahan tersimpan otomatis sebagai draft. Link publik = link halaman ini setelah dibagikan lewat Share.</p>`+
+F.map(([T,k,fs])=>`<fieldset><legend>${T}</legend>${k?D[k].map((it,i)=>`<div class="it">${fs.map(f=>fld(k+'.'+i+'.',f,it[f[0]]??'')).join('')}<div style="margin-top:8px"><button class="s" data-e="up" data-k="${k}" data-i="${i}">↑</button> <button class="s" data-e="dn" data-k="${k}" data-i="${i}">↓</button> <button class="s" data-e="del" data-k="${k}" data-i="${i}">Hapus</button></div></div>`).join('')+`<button class="s" data-e="add" data-k="${k}">+ Tambah</button>`:fs.map(f=>fld('',f,D[f[0]]??'')).join('')}</fieldset>`).join('')}
+let sv;function save(){clearTimeout(sv);sv=setTimeout(async()=>{try{localStorage.setItem('bd_draft',JSON.stringify(D))}catch(e){}try{await up({id:'draft',data:D,published:false});toast('Draft tersimpan ✓')}catch(e){toast('Gagal menyimpan: '+(e.message||e))}},700)}
+function openEd(){view='edit';let d=$('#ed');if(!d){d=document.createElement('div');d.id='ed';document.body.append(d)}d.style.display='block';ed()}
+document.addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;const ks=p.split('.');let o=D;ks.slice(0,-1).forEach(k=>o=o[k]);const l=ks.at(-1);o[l]=e.target.type==='number'?+e.target.value:e.target.value;save()});
+document.addEventListener('change',async e=>{const p=e.target.dataset.up;if(!p)return;const f=e.target.files[0];if(!f)return;const aud=e.target.dataset.t==='aud';
+if(!(aud?/mpeg|mp3/:/image\/(jpeg|png|webp)/).test(f.type))return toast('Format file tidak didukung');if(f.size>(aud?15e6:12e6))return toast('File terlalu besar');
+if(!assets)return toast('Upload hanya bisa lewat akun pembuat (editor)');toast('Mengunggah…');
+try{let b=f;if(!aud){const bm=await createImageBitmap(f),s=Math.min(1,1400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*s;c.height=bm.height*s;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+const nm=crypto.randomUUID()+(aud?'.mp3':'.jpg'),u=await sb.storage.from('media').upload(nm,b,{contentType:aud?'audio/mpeg':'image/jpeg'});if(u.error)throw u.error;const r={url:sb.storage.from('media').getPublicUrl(nm).data.publicUrl},ks=p.split('.');let o=D;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks.at(-1)]=r.url;ed();save();toast('Terunggah ✓')}catch(x){toast('Upload gagal: '+(x.message||x))}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e,k=b.dataset.k,i=+b.dataset.i;
+if(a==='add'){D[k].push(cl(k==='qz'?{q:'',o1:'',o2:'',o3:'',o4:'',a:1}:k==='mem'?{img:'',cap:'',date:'',cat:''}:k==='tl'?{stage:'',year:'',img:'',txt:''}:k==='ow'?{t:'',m:''}:k==='songs'?{t:'',ar:'',cover:'',src:''}:{t:''}));ed();save()}
+else if(a==='del'){if(confirm('Hapus item ini?')){D[k].splice(i,1);ed();save()}}
+else if(a==='up'||a==='dn'){const j=a==='up'?i-1:i+1;if(j<0||j>=D[k].length)return;[D[k][i],D[k][j]]=[D[k][j],D[k][i]];ed();save()}
+else if(a==='rst'){if(confirm('Reset semua ke pengaturan awal?')){D=cl(DEF);ed();save()}}
+else if(a==='cls'||a==='prev'){$('#ed').style.display='none';view=a==='prev'?'preview':'view';R()}
+else if(a==='pub'){try{await up({id:'draft',data:D,published:false});await up({id:'main',data:D,published:true});pub=true;ed();toast('Published! Bagikan link halaman ini ♡')}catch(x){toast('Gagal publish: '+(x.message||x))}}
+else if(a==='unp'){try{await up({id:'main',data:D,published:false});pub=false;ed();toast('Di-unpublish')}catch(x){toast('Gagal: '+(x.message||x))}}});
+/* ---------- BOOT ---------- */
+(async()=>{const done=()=>$('#ld')?.remove();setTimeout(done,10000);let empty=false;
+try{const{data:{session}}=await sb.auth.getSession();owner=!!session;assets=owner;
+if(owner){const r=await sb.from('site').select('*').in('id',['draft','main']);if(r.error)throw r.error;const m=r.data.find(x=>x.id==='main'),d=r.data.find(x=>x.id==='draft');pub=!!m?.published;const s=d||m;if(s)D={...cl(DEF),...s.data}}
+else{const r=await sb.from('site').select('*').eq('id','main').maybeSingle();if(r.error)throw r.error;if(r.data?.published){pub=true;D={...cl(DEF),...r.data.data}}else empty=true}}
+catch(e){toast('Gagal memuat data — cek konfigurasi Supabase');empty=!owner}
+if(empty){$('#root').innerHTML='<section class="c"><h2>🎁 Segera hadir…</h2><p>Kejutan ini belum dipublikasikan. Coba lagi nanti ya ♡</p></section>'}else{au.volume=.8;R();if(owner)toast('Klik ✎ untuk mengedit website')}
+done();if(location.hash==='#admin'&&!owner)document.querySelector('#root').insertAdjacentHTML('beforeend','<button data-a="login" id="al" style="display:none"></button>'),document.querySelector('#al').click()})();
+</script></body></html>
